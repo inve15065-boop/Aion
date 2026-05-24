@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COO Sign Up - AionSkill</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0d0d0d 0%, #1a1a2e 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .auth-container {
+      background: #0a0a1a;
+      border: 1px solid #00d4ff;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 10px 40px rgba(0,212,255,0.2);
+      width: 100%;
+      max-width: 420px;
+    }
+    .auth-container h1 { text-align: center; color: #00d4ff; margin-bottom: 4px; letter-spacing: 2px; }
+    .role-badge { text-align: center; margin-bottom: 20px; }
+    .role-badge span {
+      display: inline-block;
+      background: rgba(0,212,255,0.1);
+      color: #00d4ff;
+      border: 1px solid #00d4ff;
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .notice {
+      background: rgba(0,212,255,0.08);
+      border: 1px solid rgba(0,212,255,0.3);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #00d4ff;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; margin-bottom: 6px; color: #a8b2d8; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-group input {
+      width: 100%; padding: 11px 12px;
+      background: rgba(0,212,255,0.05);
+      border: 1px solid rgba(0,212,255,0.3);
+      border-radius: 5px; font-size: 14px;
+      box-sizing: border-box; color: #fff;
+      transition: border-color 0.3s;
+    }
+    .form-group input::placeholder { color: rgba(255,255,255,0.3); }
+    .form-group input:focus { outline: none; border-color: #00d4ff; box-shadow: 0 0 8px rgba(0,212,255,0.4); }
+    .btn {
+      width: 100%; padding: 12px;
+      background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+      color: #0a0a1a; border: none; border-radius: 5px;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      transition: transform 0.2s; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,212,255,0.4); }
+    .error { color: #e94560; font-size: 12px; margin-top: 4px; display: none; }
+    .success { color: #2ecc71; font-size: 14px; margin-top: 5px; display: none; text-align: center; }
+    .loading { display: none; text-align: center; color: #00d4ff; font-size: 14px; margin-bottom: 10px; }
+    .bottom-links { text-align: center; margin-top: 20px; font-size: 13px; color: #a8b2d8; }
+    .bottom-links a { color: #00d4ff; text-decoration: none; font-weight: 600; }
+    .bottom-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <h1>AionSkill</h1>
+    <div class="role-badge"><span>🎯 COO Sign Up</span></div>
+
+    <div class="notice">
+      This page is for authorized COO accounts only.<br>
+      Not linked publicly — access by direct URL.
+    </div>
+
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="reg-name" placeholder="COO full name" autocomplete="name">
+      <div class="error" id="name-error"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="reg-email" placeholder="COO email" autocomplete="email">
+      <div class="error" id="email-error"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="reg-password" placeholder="Minimum 6 characters" autocomplete="new-password">
+      <div class="error" id="password-error"></div>
+    </div>
+
+    <div class="loading" id="loading">Creating COO account...</div>
+    <div class="success" id="success-msg">✅ COO account created! Redirecting to login...</div>
+
+    <button class="btn" id="register-btn">Create COO Account</button>
+
+    <div class="bottom-links">
+      <a href="login.html">← Back to Login</a>
+    </div>
+  </div>
+
+  <script type="module" src="/js/register.js"></script>
+</body>
+</html>

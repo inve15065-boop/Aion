@@ -1,0 +1,9 @@
+<script type="module">
+import { protectPage, logout } from "../js/protect.js";
+
+protectPage("admin");
+
+window.logout = logout;
+</script>
+
+<button onclick="logout()">Logout</button>

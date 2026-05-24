@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Communication Hub - AionSkill</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* ── Chat layout ── */
+    .chat-layout { display: flex; gap: 0; height: calc(100vh - 160px); min-height: 400px; }
+    .chat-sidebar { width: 280px; flex-shrink: 0; border-right: 1px solid var(--border-color); overflow-y: auto; }
+    .chat-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .chat-messages-area { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .chat-input-bar { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border-color); }
+    .chat-input-bar input { flex: 1; }
+    .chat-input-bar button { width: auto; padding: 10px 20px; margin: 0; }
+
+    .conv-item { padding: 14px 16px; cursor: pointer; border-bottom: 1px solid var(--border-color); transition: background 0.2s; }
+    .conv-item:hover, .conv-item.active { background: rgba(0,255,65,0.08); }
+    .conv-item h4 { margin: 0 0 4px; font-size: 14px; color: var(--text-primary); }
+    .conv-item p  { margin: 0; font-size: 12px; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .conv-item .unread-dot { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-left: 6px; }
+
+    .msg-bubble { max-width: 70%; padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; }
+    .msg-bubble.sent { align-self: flex-end; background: rgba(0,255,65,0.15); border: 1px solid rgba(0,255,65,0.3); color: var(--text-primary); border-bottom-right-radius: 2px; }
+    .msg-bubble.received { align-self: flex-start; background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-primary); border-bottom-left-radius: 2px; }
+    .msg-bubble .msg-meta { font-size: 10px; color: var(--text-light); margin-top: 4px; }
+
+    .chat-placeholder { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--text-light); font-size: 14px; }
+
+    /* ── New message search ── */
+    .new-msg-search { padding: 10px 12px; border-bottom: 1px solid var(--border-color); }
+    .new-msg-search input { width: 100%; padding: 8px 10px; font-size: 13px; }
+    #user-search-results .user-result { padding: 10px 12px; cursor: pointer; font-size: 13px; color: var(--text-primary); border-bottom: 1px solid var(--border-color); transition: background 0.2s; }
+    #user-search-results .user-result:hover { background: rgba(0,255,65,0.08); }
+
+    /* ── Forum ── */
+    .forum-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+    .forum-card h4 { margin: 0 0 6px; color: var(--text-primary); }
+    .forum-card p  { margin: 3px 0; font-size: 13px; color: var(--text-light); }
+
+    .forum-thread { display: flex; flex-direction: column; height: calc(100vh - 200px); }
+    .forum-posts-area { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .forum-post { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 16px; }
+    .forum-post .post-author { font-size: 12px; color: var(--secondary); margin-bottom: 4px; }
+    .forum-post .post-content { font-size: 14px; color: var(--text-primary); }
+    .forum-post .post-time { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+    .forum-input-bar { display: flex; gap: 8px; padding: 12px 0 0; border-top: 1px solid var(--border-color); }
+    .forum-input-bar input { flex: 1; }
+    .forum-input-bar button { width: auto; padding: 10px 20px; margin: 0; }
+
+    /* ── Notifications ── */
+    .notif-item { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .notif-item.unread { border-color: var(--primary); background: rgba(0,255,65,0.05); }
+    .notif-item .notif-body h4 { margin: 0 0 4px; font-size: 14px; color: var(--text-primary); }
+    .notif-item .notif-body p  { margin: 0; font-size: 13px; color: var(--text-light); }
+    .notif-item .notif-time { font-size: 11px; color: var(--text-light); white-space: nowrap; }
+
+    /* ── Webinar form ── */
+    .webinar-form { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px; max-width: 560px; margin-bottom: 24px; }
+    .webinar-form h3 { margin: 0 0 16px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-primary); }
+    .webinar-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+    .webinar-card h4 { margin: 0 0 6px; color: var(--text-primary); }
+    .webinar-card p  { margin: 3px 0; font-size: 13px; color: var(--text-light); }
+
+    /* ── Back button ── */
+    .back-btn { background: none; border: 1px solid var(--border-color); color: var(--text-light); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 12px; margin-bottom: 16px; width: auto; }
+    .back-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    @media (max-width: 640px) {
+      .chat-layout { flex-direction: column; height: auto; }
+      .chat-sidebar { width: 100%; height: 200px; border-right: none; border-bottom: 1px solid var(--border-color); }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <div class="sidebar">
+      <h2>Communication</h2>
+      <ul>
+        <li><a href="#" class="nav-link active" data-section="messages">💬 Messages</a></li>
+        <li><a href="#" class="nav-link" data-section="forums">🗣️ Forums</a></li>
+        <li><a href="#" class="nav-link" data-section="notifications">🔔 Notifications</a></li>
+        <li><a href="#" class="nav-link" data-section="webinars">📹 Webinars</a></li>
+        <li><a href="#" class="nav-link" data-section="broadcast" id="admin-broadcast" style="display:none;">📢 Broadcast</a></li>
+      </ul>
+    </div>
+
+    <div class="main-content">
+      <div class="header">
+        <h1>Communication Hub</h1>
+        <div>
+          <span id="user-name" style="margin-right: 20px;"></span>
+          <button class="logout-btn" id="logout-btn">Logout</button>
+        </div>
+      </div>
+
+      <!-- ── MESSAGES ── -->
+      <div id="messages" class="content-section active">
+        <h2>Messages</h2>
+        <div class="chat-layout">
+          <!-- Left: conversation list + search -->
+          <div class="chat-sidebar">
+            <div class="new-msg-search">
+              <input type="text" id="user-search-input" placeholder="Search users to message..." />
+              <div id="user-search-results"></div>
+            </div>
+            <div id="conversations-list">
+              <div class="empty-state" style="padding:20px;"><p>No conversations yet</p></div>
+            </div>
+          </div>
+          <!-- Right: active chat -->
+          <div class="chat-main">
+            <div class="chat-placeholder" id="chat-placeholder">
+              <p>Select a conversation or search for a user to start chatting</p>
+            </div>
+            <div id="active-chat" style="display:none;flex:1;flex-direction:column;">
+              <div style="padding:12px 16px;border-bottom:1px solid var(--border-color);font-size:14px;color:var(--text-secondary);" id="chat-with-label"></div>
+              <div class="chat-messages-area" id="chat-messages-area"></div>
+              <div class="chat-input-bar">
+                <input type="text" id="chat-input" placeholder="Type a message..." />
+                <button class="btn btn-success" id="send-chat-btn">Send</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── FORUMS ── -->
+      <div id="forums" class="content-section">
+        <h2>Forums</h2>
+        <div id="forums-list-view">
+          <button class="btn btn-success" id="create-forum-btn" style="margin-bottom:20px;width:auto;padding:10px 20px;">+ Create Forum</button>
+          <div id="forums-list">
+            <div class="empty-state"><p>No forums yet</p></div>
+          </div>
+        </div>
+        <!-- Forum thread view (shown when a forum is opened) -->
+        <div id="forum-thread-view" style="display:none;">
+          <button class="back-btn" id="back-to-forums-btn">← Back to Forums</button>
+          <h3 id="forum-thread-title" style="color:var(--text-primary);margin-bottom:16px;"></h3>
+          <div class="forum-thread">
+            <div class="forum-posts-area" id="forum-posts-area"></div>
+            <div class="forum-input-bar">
+              <input type="text" id="forum-post-input" placeholder="Write a post..." />
+              <button class="btn btn-success" id="forum-post-btn">Post</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── NOTIFICATIONS ── -->
+      <div id="notifications" class="content-section">
+        <h2>Notifications</h2>
+        <div style="margin-bottom:12px;">
+          <button class="btn" id="mark-all-read-btn" style="width:auto;padding:8px 16px;font-size:12px;">Mark all as read</button>
+        </div>
+        <div id="notifications-list">
+          <div class="empty-state"><p>No notifications</p></div>
+        </div>
+      </div>
+
+      <!-- ── WEBINARS ── -->
+      <div id="webinars" class="content-section">
+        <h2>Webinars</h2>
+
+        <!-- Schedule form — only visible to trainer/admin/coo -->
+        <div class="webinar-form" id="webinar-schedule-form" style="display:none;">
+          <h3>Schedule a Webinar</h3>
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" id="webinar-title" placeholder="Webinar title" />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="webinar-description" rows="2" placeholder="What will be covered?"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="webinar-date" />
+            </div>
+            <div class="form-group">
+              <label>Time</label>
+              <input type="time" id="webinar-time" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Meeting Link (Zoom / Google Meet)</label>
+            <input type="url" id="webinar-link" placeholder="https://meet.google.com/..." />
+          </div>
+          <button class="btn btn-success" id="schedule-webinar-btn" style="width:auto;padding:10px 24px;">Schedule Webinar</button>
+          <span id="webinar-msg" style="font-size:13px;margin-left:12px;"></span>
+        </div>
+
+        <h3 style="color:var(--text-secondary);font-size:14px;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;">Upcoming Webinars</h3>
+        <div id="webinars-list">
+          <div class="empty-state"><p>No webinars scheduled</p></div>
+        </div>
+      </div>
+
+      <!-- ── BROADCAST ── -->
+      <div id="broadcast" class="content-section">
+        <h2>Broadcast Message</h2>
+        <p style="color:var(--text-light);font-size:13px;margin-bottom:20px;">Send a notification to all users on the platform.</p>
+        <div class="settings-card" style="max-width:520px;">
+          <h3>Send Broadcast</h3>
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" id="broadcast-title" placeholder="Broadcast title" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="broadcast-message" rows="3" placeholder="Your message to all users"></textarea>
+          </div>
+          <button class="btn btn-success" id="send-broadcast-btn" style="width:auto;padding:10px 24px;">Send to All Users</button>
+          <span id="broadcast-msg" style="font-size:13px;margin-left:12px;"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/communication-dashboard.js"></script>
+</body>
+</html>

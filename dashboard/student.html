@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - AionSkill</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/aptitude.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Student</h2>
+      <ul>
+        <li><a href="#" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+        <li><a href="#" class="nav-link" data-section="courses">My Courses</a></li>
+        <li><a href="#" class="nav-link" data-section="enroll">Enroll Course</a></li>
+        <li><a href="#" class="nav-link" data-section="skills">My Skills</a></li>
+        <li><a href="#" class="nav-link" data-section="certificates">Certificates</a></li>
+        <li><a href="#" class="nav-link" data-section="aptitude">🎯 Aptitude Exam</a></li>
+        <li><a href="#" class="nav-link" data-section="opportunities">💼 Opportunities</a></li>
+        <li><a href="#" class="nav-link" data-section="settings">⚙️ Settings</a></li>
+        <li><a href="../dashboard/communication.html" style="color: #2ecc71; font-weight: bold;">💬 Communication</a></li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Header -->
+      <div class="header">
+        <h1>Student Dashboard</h1>
+        <div>
+          <span id="student-name" style="margin-right: 20px; color: #2c3e50;"></span>
+          <button class="logout-btn" id="logout-btn">Logout</button>
+        </div>
+      </div>
+
+      <!-- Dashboard Section -->
+      <div id="dashboard" class="content-section active">
+        <h2>Welcome to Your Learning Journey</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Enrolled Courses</h3>
+            <div class="number" id="enrolled-count">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Skills Learned</h3>
+            <div class="number" id="skills-count">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Certificates</h3>
+            <div class="number" id="certificates-count">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Overall Progress</h3>
+            <div class="number" id="overall-progress">0%</div>
+          </div>
+        </div>
+
+        <div class="user-info">
+          <p><strong>Quick Start:</strong></p>
+          <p>1. Go to "Enroll Course" to find and enroll in courses</p>
+          <p>2. Track your progress in "My Courses"</p>
+          <p>3. View your skills in "My Skills"</p>
+          <p>4. Collect certificates as you complete courses</p>
+        </div>
+      </div>
+
+      <!-- My Courses Section -->
+      <div id="courses" class="content-section">
+        <h2>My Enrolled Courses</h2>
+        <div id="enrolled-courses-list">
+          <div class="empty-state">
+            <p>You haven't enrolled in any courses yet.</p>
+            <p>Go to "Enroll Course" to get started!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enroll Course Section -->
+      <div id="enroll" class="content-section">
+        <h2>Available Courses</h2>
+        <div class="form-group">
+          <label>Filter by Grade Level</label>
+          <select id="grade-filter">
+            <option value="">All Grades</option>
+          </select>
+        </div>
+        <div id="available-courses-list">
+          <div class="empty-state">
+            <p>Loading courses...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Skills Section -->
+      <div id="skills" class="content-section">
+        <h2>My Skills</h2>
+
+        <!-- Skill Stats Bar -->
+        <div class="skill-stats-bar" id="skill-stats-bar">
+          <div class="skill-stat-pill">Total: <span id="stat-total">0</span></div>
+          <div class="skill-stat-pill">Expert: <span id="stat-expert">0</span></div>
+          <div class="skill-stat-pill">Advanced: <span id="stat-advanced">0</span></div>
+          <div class="skill-stat-pill">Intermediate: <span id="stat-intermediate">0</span></div>
+          <div class="skill-stat-pill">Beginner: <span id="stat-beginner">0</span></div>
+        </div>
+
+        <!-- Add Skill Form -->
+        <div class="skill-form-card">
+          <h3>+ Add a Skill</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Skill Name *</label>
+              <input type="text" id="skill-name-input" placeholder="e.g. JavaScript, Photoshop, Public Speaking" maxlength="60" />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="skill-category-input">
+                <option value="Technical">Technical</option>
+                <option value="Design">Design</option>
+                <option value="Soft Skill">Soft Skill</option>
+                <option value="Language">Language</option>
+                <option value="Business">Business</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Proficiency Level *</label>
+              <select id="skill-level-input">
+                <option value="">Select level</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+                <option value="Expert">Expert</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Description (optional)</label>
+            <textarea id="skill-desc-input" placeholder="Briefly describe your experience with this skill..." rows="2" maxlength="300"></textarea>
+          </div>
+          <div class="form-group">
+              <label>Proof / Portfolio Link (optional)</label>
+              <input type="url" id="skill-proof-input" placeholder="https://github.com/yourproject or certificate URL">
+            </div>
+            <div class="form-group">
+              <label>📷 Skill Photo (optional)</label>
+              <input type="file" id="skill-photo-input" accept="image/*">
+              <small>Upload a photo for your skill (max 5MB). JPG, PNG, GIF, WebP.</small>
+              <div id="skill-photo-preview" style="margin-top:10px;"></div>
+            </div>
+            <button class="btn btn-success" id="add-skill-btn">+ Add Skill</button>
+            <span id="skill-form-msg" style="margin-left:12px; font-size:13px;"></span>
+        </div>
+
+        <!-- Course-earned Skills -->
+        <div class="skills-section-header">
+          <h3>Skills from Courses</h3>
+        </div>
+        <div id="course-skills-list">
+          <div class="empty-state"><p>Enroll in courses to earn skills.</p></div>
+        </div>
+
+        <!-- Self-reported Skills -->
+        <div class="skills-section-header" style="margin-top:28px;">
+          <h3>My Self-Reported Skills</h3>
+        </div>
+
+        <!-- Search + Filter -->
+        <div class="skills-search">
+          <input type="text" id="skill-search" placeholder="Search skills..." />
+          <select id="skill-filter-level">
+            <option value="">All Levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+            <option value="Expert">Expert</option>
+          </select>
+          <select id="skill-filter-category">
+            <option value="">All Categories</option>
+            <option value="Technical">Technical</option>
+            <option value="Design">Design</option>
+            <option value="Soft Skill">Soft Skill</option>
+            <option value="Language">Language</option>
+            <option value="Business">Business</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div id="student-skills-list">
+          <div class="empty-state"><p>No skills added yet. Use the form above to add your first skill.</p></div>
+        </div>
+      </div>
+
+      <!-- Certificates Section -->
+      <div id="certificates" class="content-section">
+        <h2>My Certificates</h2>
+        <div id="certificates-list">
+          <div class="empty-state">
+            <p>You haven't earned any certificates yet.</p>
+            <p>Complete courses to earn certificates!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aptitude Exam Section -->
+      <div id="aptitude" class="content-section">
+        <div id="aptitude-container"></div>
+      </div>
+
+      <!-- Opportunities Section -->
+      <div id="opportunities" class="content-section">
+        <h2>Job Opportunities</h2>
+        <div class="skills-search" style="margin-bottom:20px;">
+          <input type="text" id="opp-search" placeholder="Search by title or skill..." />
+          <select id="opp-filter-type">
+            <option value="">All Types</option>
+            <option value="full-time">Full-time</option>
+            <option value="part-time">Part-time</option>
+            <option value="contract">Contract</option>
+            <option value="internship">Internship</option>
+          </select>
+        </div>
+        <div id="opportunities-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;">
+          <div class="empty-state"><p>Loading opportunities...</p></div>
+        </div>
+      </div>
+
+      <!-- Settings Section -->
+      <div id="settings" class="content-section">
+        <h2>Settings</h2>
+
+        <!-- Profile -->
+        <div class="settings-card">
+          <h3>Profile</h3>
+          <div class="form-group">
+            <label>Display Name</label>
+            <input type="text" id="settings-name" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="settings-email" disabled style="opacity:0.5;cursor:not-allowed;" />
+          </div>
+          <div class="form-group">
+            <label>Current Role</label><br>
+            <span class="settings-role-badge" id="settings-role-display">Student</span>
+          </div>
+          <button class="btn btn-success" id="settings-save-profile-btn">Save Profile</button>
+          <span class="settings-msg" id="settings-profile-msg"></span>
+        </div>
+
+        <!-- Change Password -->
+        <div class="settings-card">
+          <h3>Change Password</h3>
+          <div class="form-group">
+            <label>Current Password</label>
+            <input type="password" id="settings-current-password" placeholder="Enter current password" />
+          </div>
+          <div class="form-group">
+            <label>New Password</label>
+            <input type="password" id="settings-new-password" placeholder="Min 6 characters" />
+          </div>
+          <div class="form-group">
+            <label>Confirm New Password</label>
+            <input type="password" id="settings-confirm-password" placeholder="Repeat new password" />
+          </div>
+          <button class="btn" id="settings-change-password-btn">Update Password</button>
+          <span class="settings-msg" id="settings-password-msg"></span>
+        </div>
+
+        <!-- Switch Role -->
+        <div class="settings-card" id="settings-role-change-section" style="display:none;">
+          <h3>Switch Role</h3>
+          <p style="color:var(--text-light);font-size:13px;margin-bottom:16px;">
+            You can switch between Student and Employer. Your data is preserved.
+          </p>
+          <div class="form-group">
+            <label>Switch to</label>
+            <select id="settings-new-role"></select>
+          </div>
+          <button class="btn btn-secondary" id="settings-change-role-btn">Switch Role</button>
+          <span class="settings-msg" id="settings-role-msg"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enroll Modal -->
+  <div id="enrollModal" class="modal">
+    <div class="modal-content">
+      <h2>Enroll in Course</h2>
+      <p id="modal-course-name"></p>
+      <p id="modal-course-description"></p>
+      <p><strong>Duration:</strong> <span id="modal-course-duration"></span> hours</p>
+      <button class="btn btn-success" id="confirm-enroll-btn">Confirm Enrollment</button>
+      <button class="close-modal" id="close-modal-btn">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Libraries for PDF certificate -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  
+  <!-- AionMind AI Widget -->
+  <script src="../js/aionmind.js"></script>
+  
+  <script type="module" src="../js/student-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employer Dashboard - AionSkill</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Employer</h2>
+      <ul>
+        <li><a href="#" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+        <li><a href="#" class="nav-link" data-section="post-job">Post Job</a></li>
+        <li><a href="#" class="nav-link" data-section="my-jobs">My Jobs</a></li>
+        <li><a href="#" class="nav-link" data-section="search-students">Search Students</a></li>
+        <li><a href="#" class="nav-link" data-section="applications">Applications</a></li>
+        <li><a href="#" class="nav-link" data-section="job-analytics">Job Analytics</a></li>
+        <li><a href="#" class="nav-link" data-section="candidate-ranking">Candidate Ranking</a></li>
+        <li><a href="#" class="nav-link" data-section="interviews">Interviews</a></li>
+        <li><a href="#" class="nav-link" data-section="offer-letters">Offer Letters</a></li>
+        <li><a href="#" class="nav-link" data-section="salary-negotiations">Salary Negotiations</a></li>
+        <li><a href="#" class="nav-link" data-section="background-checks">Background Checks</a></li>
+        <li><a href="#" class="nav-link" data-section="contracts">Contracts</a></li>
+        <li><a href="#" class="nav-link" data-section="settings">⚙️ Settings</a></li>
+        <li><a href="../dashboard/communication.html" style="color: #2ecc71; font-weight: bold;">💬 Communication</a></li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Header -->
+      <div class="header">
+        <h1>Employer Dashboard</h1>
+        <div>
+          <span id="employer-name" style="margin-right: 20px; color: #2c3e50;"></span>
+          <button class="logout-btn" id="logout-btn">Logout</button>
+        </div>
+      </div>
+
+      <!-- Dashboard Section -->
+      <div id="dashboard" class="content-section active">
+        <h2>Welcome to Your Recruitment Dashboard</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Jobs Posted</h3>
+            <div class="number" id="jobs-count">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Active Jobs</h3>
+            <div class="number" id="active-jobs-count">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Applications</h3>
+            <div class="number" id="applications-count">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Hired</h3>
+            <div class="number" id="hired-count">0</div>
+          </div>
+        </div>
+
+        <div class="user-info">
+          <p><strong>Quick Start:</strong></p>
+          <p>1. Post a job in "Post Job"</p>
+          <p>2. Search for students by skills in "Search Students"</p>
+          <p>3. Send job offers to students</p>
+          <p>4. Track applications in "Applications"</p>
+        </div>
+      </div>
+
+      <!-- Post Job Section -->
+      <div id="post-job" class="content-section">
+        <h2>Post New Job</h2>
+        <div class="form-section">
+          <div class="form-group">
+            <label>Job Title</label>
+            <input type="text" id="job-title" placeholder="e.g., Python Developer">
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="job-description" placeholder="Describe the job and responsibilities"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Required Skills (comma separated)</label>
+            <input type="text" id="job-skills" placeholder="e.g., Python, Django, REST API">
+          </div>
+
+          <div class="form-group">
+            <label>Salary Range</label>
+            <input type="text" id="job-salary" placeholder="e.g., $50,000 - $80,000">
+          </div>
+
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" id="job-location" placeholder="e.g., New York, NY">
+          </div>
+
+          <div class="form-group">
+            <label>Job Type</label>
+            <select id="job-type">
+              <option value="full-time">Full-time</option>
+              <option value="part-time">Part-time</option>
+              <option value="contract">Contract</option>
+              <option value="internship">Internship</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>🖼️ Job Banner / Company Logo</label>
+            <input type="file" id="job-cover-image" accept="image/*">
+            <small style="color:var(--text-light);font-size:12px;">Shown on the job card. Max 5MB. JPG, PNG, WebP.</small>
+            <div id="job-cover-preview" style="margin-top:10px;"></div>
+          </div>
+
+          <button class="btn btn-success" id="post-job-btn">Post Job</button>
+        </div>
+      </div>
+
+      <!-- My Jobs Section -->
+      <div id="my-jobs" class="content-section">
+        <h2>My Posted Jobs</h2>
+        <div id="jobs-list">
+          <div class="empty-state">
+            <p>You haven't posted any jobs yet.</p>
+            <p>Go to "Post Job" to get started!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Students Section -->
+      <div id="search-students" class="content-section">
+        <h2>Search Students by Skills</h2>
+        <div class="search-box">
+          <input type="text" id="skill-search" placeholder="Search by skill (e.g., Python)">
+          <button id="search-btn">Search</button>
+        </div>
+        <div id="students-list">
+          <div class="empty-state">
+            <p>Search for students by skill to see available candidates.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Applications Section -->
+      <div id="applications" class="content-section">
+        <h2>Job Applications</h2>
+        <div class="form-group">
+          <label>Filter by Job</label>
+          <select id="application-job-filter">
+            <option value="">All Jobs</option>
+          </select>
+        </div>
+        <div id="applications-list">
+          <div class="empty-state">
+            <p>No applications yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Job Analytics Section -->
+      <div id="job-analytics" class="content-section">
+        <h2>Job Analytics</h2>
+        <div id="job-analytics-list">
+          <div class="empty-state">
+            <p>No analytics data available yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Candidate Ranking Section -->
+      <div id="candidate-ranking" class="content-section">
+        <h2>Candidate Ranking</h2>
+        <p style="color: #7f8c8d; margin-bottom: 20px;">Candidates are ranked based on skill match, progress, and points.</p>
+        <div id="candidate-ranking-list">
+          <div class="empty-state">
+            <p>No candidates to rank yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interviews Section -->
+      <div id="interviews" class="content-section">
+        <h2>Interview Scheduling</h2>
+        <div id="interviews-list">
+          <div class="empty-state">
+            <p>No interviews scheduled yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offer Letters Section -->
+      <div id="offer-letters" class="content-section">
+        <h2>Offer Letters</h2>
+        <div id="offer-letters-list">
+          <div class="empty-state">
+            <p>No offer letters created yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Salary Negotiations Section -->
+      <div id="salary-negotiations" class="content-section">
+        <h2>Salary Negotiations</h2>
+        <div id="salary-negotiations-list">
+          <div class="empty-state">
+            <p>No salary negotiations yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Background Checks Section -->
+      <div id="background-checks" class="content-section">
+        <h2>Background Checks</h2>
+        <div id="background-checks-list">
+          <div class="empty-state">
+            <p>No background checks initiated yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contracts Section -->
+      <div id="contracts" class="content-section">
+        <h2>Employment Contracts</h2>
+        <div id="contracts-list">
+          <div class="empty-state">
+            <p>No employment contracts yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Section -->
+      <div id="settings" class="content-section">
+        <h2>Settings</h2>
+
+        <div class="settings-card">
+          <h3>Profile</h3>
+          <div class="form-group">
+            <label>Display Name</label>
+            <input type="text" id="settings-name" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="settings-email" disabled style="opacity:0.5;cursor:not-allowed;" />
+          </div>
+          <div class="form-group">
+            <label>Current Role</label><br>
+            <span class="settings-role-badge" id="settings-role-display">Employer</span>
+          </div>
+          <button class="btn btn-success" id="settings-save-profile-btn">Save Profile</button>
+          <span class="settings-msg" id="settings-profile-msg"></span>
+        </div>
+
+        <div class="settings-card">
+          <h3>Change Password</h3>
+          <div class="form-group">
+            <label>Current Password</label>
+            <input type="password" id="settings-current-password" placeholder="Enter current password" />
+          </div>
+          <div class="form-group">
+            <label>New Password</label>
+            <input type="password" id="settings-new-password" placeholder="Min 6 characters" />
+          </div>
+          <div class="form-group">
+            <label>Confirm New Password</label>
+            <input type="password" id="settings-confirm-password" placeholder="Repeat new password" />
+          </div>
+          <button class="btn" id="settings-change-password-btn">Update Password</button>
+          <span class="settings-msg" id="settings-password-msg"></span>
+        </div>
+
+        <div class="settings-card" id="settings-role-change-section" style="display:none;">
+          <h3>Switch Role</h3>
+          <p style="color:var(--text-light);font-size:13px;margin-bottom:16px;">
+            You can switch between Student and Employer. Your data is preserved.
+          </p>
+          <div class="form-group">
+            <label>Switch to</label>
+            <select id="settings-new-role"></select>
+          </div>
+          <button class="btn btn-secondary" id="settings-change-role-btn">Switch Role</button>
+          <span class="settings-msg" id="settings-role-msg"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Send Offer Modal -->
+  <div id="offerModal" class="modal">
+    <div class="modal-content">
+      <h2>Send Job Offer</h2>
+      <div class="form-group">
+        <label>Student Name</label>
+        <input type="text" id="offer-student-name" disabled>
+      </div>
+      <div class="form-group">
+        <label>Job Title</label>
+        <select id="offer-job-select">
+          <option value="">Select a job</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="offer-message" placeholder="Write a message to the student"></textarea>
+      </div>
+      <button class="btn btn-success" id="send-offer-btn">Send Offer</button>
+      <button class="close-modal" id="close-offer-modal">Cancel</button>
+    </div>
+  </div>
+
+  <!-- View Student Profile Modal -->
+  <div id="profileModal" class="modal">
+    <div class="modal-content">
+      <h2>Student Profile</h2>
+      <div id="profile-content"></div>
+      <button class="btn btn-success" id="send-offer-from-profile-btn">Send Job Offer</button>
+      <button class="close-modal" id="close-profile-modal">Close</button>
+    </div>
+  </div>
+
+  <!-- AionMind AI Widget -->
+  <script src="../js/aionmind.js"></script>
+  
+  <script type="module" src="../js/employer-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics Dashboard - AionSkill</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Analytics</h2>
+      <ul>
+        <li><a href="#" class="nav-link active" data-section="overview">Overview</a></li>
+        <li><a href="#" class="nav-link" data-section="users">Users</a></li>
+        <li><a href="#" class="nav-link" data-section="courses">Courses</a></li>
+        <li><a href="#" class="nav-link" data-section="jobs">Jobs</a></li>
+        <li><a href="#" class="nav-link" data-section="engagement">Engagement</a></li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Header -->
+      <div class="header">
+        <h1>Analytics Dashboard</h1>
+        <button class="logout-btn" id="logout-btn">Back to Admin</button>
+      </div>
+
+      <!-- Overview Section -->
+      <div id="overview" class="content-section active">
+        <h2>Platform Overview</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Total Users</h3>
+            <div class="number" id="total-users">0</div>
+            <div class="subtitle">All roles combined</div>
+          </div>
+          <div class="stat-card">
+            <h3>Active Students</h3>
+            <div class="number" id="active-students">0</div>
+            <div class="subtitle">Enrolled in courses</div>
+          </div>
+          <div class="stat-card">
+            <h3>Total Courses</h3>
+            <div class="number" id="total-courses">0</div>
+            <div class="subtitle">Available courses</div>
+          </div>
+          <div class="stat-card">
+            <h3>Job Placements</h3>
+            <div class="number" id="job-placements">0</div>
+            <div class="subtitle">Students hired</div>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <h3>User Distribution</h3>
+          <div id="user-distribution"></div>
+        </div>
+
+        <div class="chart-container">
+          <h3>Course Enrollment Trend</h3>
+          <div id="enrollment-trend"></div>
+        </div>
+      </div>
+
+      <!-- Users Section -->
+      <div id="users" class="content-section">
+        <h2>User Analytics</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Students</h3>
+            <div class="number" id="user-students">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Trainers</h3>
+            <div class="number" id="user-trainers">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Employers</h3>
+            <div class="number" id="user-employers">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Admins</h3>
+            <div class="number" id="user-admins">0</div>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <h3>Top Students by Points</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Name</th>
+                <th>Points</th>
+                <th>Courses Completed</th>
+              </tr>
+            </thead>
+            <tbody id="top-students-table">
+              <tr>
+                <td colspan="4" style="text-align: center; color: #999;">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Courses Section -->
+      <div id="courses" class="content-section">
+        <h2>Course Analytics</h2>
+        <div class="table-container">
+          <h3>Most Popular Courses</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Course Name</th>
+                <th>Enrollments</th>
+                <th>Completion Rate</th>
+                <th>Avg Progress</th>
+              </tr>
+            </thead>
+            <tbody id="popular-courses-table">
+              <tr>
+                <td colspan="4" style="text-align: center; color: #999;">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Jobs Section -->
+      <div id="jobs" class="content-section">
+        <h2>Job Analytics</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Total Jobs Posted</h3>
+            <div class="number" id="jobs-total">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Active Jobs</h3>
+            <div class="number" id="jobs-active">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Total Applications</h3>
+            <div class="number" id="jobs-applications">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Placement Rate</h3>
+            <div class="number" id="jobs-placement-rate">0%</div>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <h3>Top Employers</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Employer</th>
+                <th>Jobs Posted</th>
+                <th>Applications</th>
+                <th>Hired</th>
+              </tr>
+            </thead>
+            <tbody id="top-employers-table">
+              <tr>
+                <td colspan="4" style="text-align: center; color: #999;">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Engagement Section -->
+      <div id="engagement" class="content-section">
+        <h2>Engagement Analytics</h2>
+        <div class="chart-container">
+          <h3>Skill Demand</h3>
+          <div id="skill-demand"></div>
+        </div>
+
+        <div class="table-container">
+          <h3>Most Sought Skills</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Skill</th>
+                <th>Students with Skill</th>
+                <th>Job Demand</th>
+                <th>Match Rate</th>
+              </tr>
+            </thead>
+            <tbody id="skills-table">
+              <tr>
+                <td colspan="4" style="text-align: center; color: #999;">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AionMind AI Widget -->
+  <script src="../js/aionmind.js"></script>
+  
+  <script type="module" src="../js/analytics-dashboard.js"></script>
+</body>
+</html>

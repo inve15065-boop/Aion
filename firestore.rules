@@ -1,0 +1,374 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===== HELPER FUNCTIONS =====
+    // Role is stored in users/{uid}.role — read it directly from Firestore.
+    // These functions are safe: they only read the caller's own user doc.
+
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isLoggedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isLoggedIn() && userRole() == "admin";
+    }
+
+    function isCOO() {
+      return isLoggedIn() && userRole() == "coo";
+    }
+
+    function isTrainer() {
+      return isLoggedIn() && userRole() == "trainer";
+    }
+
+    function isEmployer() {
+      return isLoggedIn() && userRole() == "employer";
+    }
+
+    function isStudent() {
+      return isLoggedIn() && userRole() == "student";
+    }
+
+    // Admin or COO can do anything an admin can
+    function isAdminOrCOO() {
+      return isAdmin() || isCOO();
+    }
+
+    // ===== USER MANAGEMENT =====
+    match /users/{userId} {
+      // Users can read their own doc; admin/COO can read all
+      allow read: if isLoggedIn() && (request.auth.uid == userId || isAdminOrCOO());
+      // Only the user themselves can create their own doc (on registration)
+      allow create: if isLoggedIn() && request.auth.uid == userId;
+      // Users can update their own doc (name, role switch); admin/COO can update any
+      allow update: if isLoggedIn() && (request.auth.uid == userId || isAdminOrCOO());
+      allow delete: if isAdminOrCOO();
+    }
+
+    // ===== GRADES =====
+    match /grades/{gradeId} {
+      allow read: if isLoggedIn();
+      allow create, update, delete: if isAdminOrCOO();
+    }
+
+    // ===== COURSES =====
+    match /courses/{courseId} {
+      allow read: if isLoggedIn();
+      allow create, update: if isAdminOrCOO() || isTrainer();
+      allow delete: if isAdminOrCOO();
+    }
+
+    // ===== SKILLS (course skills — managed by trainer/admin) =====
+    match /skills/{skillId} {
+      allow read: if isLoggedIn();
+      allow create, update: if isAdminOrCOO() || isTrainer();
+      allow delete: if isAdminOrCOO() || isTrainer();
+    }
+
+    // ===== STUDENT SKILLS (self-reported) =====
+    match /student_skills/{skillId} {
+      allow read: if isLoggedIn();
+      // Student can only create a skill for themselves
+      allow create: if isLoggedIn() && request.resource.data.userId == request.auth.uid;
+      // Owner or admin can update/delete
+      allow update, delete: if isLoggedIn() &&
+        (request.auth.uid == resource.data.userId || isAdminOrCOO());
+    }
+
+    // ===== ENROLLMENTS =====
+    // Code saves userId (not studentId) — both field names accepted here
+    match /enrollments/{enrollmentId} {
+      allow read: if isLoggedIn();
+      // Student creates enrollment for themselves — supports both userId and studentId fields
+      allow create: if isLoggedIn() && (
+        request.resource.data.userId == request.auth.uid ||
+        request.resource.data.studentId == request.auth.uid
+      );
+      // Student updates their own enrollment (progress); trainer/admin can also update
+      allow update: if isLoggedIn() && (
+        request.auth.uid == resource.data.userId ||
+        request.auth.uid == resource.data.studentId ||
+        isAdminOrCOO() || isTrainer()
+      );
+      allow delete: if isAdminOrCOO();
+    }
+
+    // ===== ASSESSMENTS =====
+    match /assessments/{assessmentId} {
+      allow read: if isLoggedIn();
+      allow create, update: if isAdminOrCOO() || isTrainer();
+      allow delete: if isAdminOrCOO();
+    }
+
+    // ===== CERTIFICATES =====
+    match /certificates/{certId} {
+      allow read: if isLoggedIn() && (
+        request.auth.uid == resource.data.userId || isAdminOrCOO() || isTrainer()
+      );
+      // Created automatically when student completes a course
+      allow create: if isLoggedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isAdminOrCOO();
+    }
+
+    // ===== JOBS =====
+    match /jobs/{jobId} {
+      allow read: if isLoggedIn();
+      allow create: if isAdminOrCOO() || isEmployer();
+      allow update: if isAdminOrCOO() || (isEmployer() && request.auth.uid == resource.data.employerId);
+      allow delete: if isAdminOrCOO() || (isLoggedIn() && request.auth.uid == resource.data.employerId);
+    }
+
+    // ===== APPLICATIONS =====
+    match /applications/{applicationId} {
+      allow read: if isLoggedIn() && (
+        request.auth.uid == resource.data.studentId ||
+        request.auth.uid == resource.data.employerId ||
+        isAdminOrCOO()
+      );
+      // Student applies for themselves
+      allow create: if isLoggedIn() && request.resource.data.studentId == request.auth.uid;
+      // Employer updates status; admin can do anything
+      allow update: if isAdminOrCOO() ||
+        (isLoggedIn() && request.auth.uid == resource.data.employerId);
+      allow delete: if isAdminOrCOO();
+    }
+
+    // ===== COMMUNICATION — MESSAGES =====
+    match /messages/{messageId} {
+      allow read: if isLoggedIn() && (
+        request.auth.uid == resource.data.senderId ||
+        request.auth.uid == resource.data.recipientId ||
+        isAdminOrCOO()
+      );
+      allow create: if isLoggedIn() && request.resource.data.senderId == request.auth.uid;
+      allow update: if isLoggedIn() && (
+        request.auth.uid == resource.data.recipientId || isAdminOrCOO()
+      );
+      allow delete: if isAdminOrCOO();
+    }
+
+    // ===== COMMUNICATION — FORUMS =====
+    match /forums/{forumId} {
+      allow read: if isLoggedIn();
+      allow create: if isLoggedIn();
+      allow update: if isLoggedIn() && (
+        request.auth.uid == resource.data.createdBy || isAdminOrCOO()
+      );
+      allow delete: if isAdminOrCOO();
+    }
+
+    // ===== COMMUNICATION — FORUM POSTS =====
+    match /forum_posts/{postId} {
+      allow read: if isLoggedIn();
+      allow create: if isLoggedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isLoggedIn() && (
+        request.auth.uid == resource.data.userId || isAdminOrCOO()
+      );
+      allow delete: if isLoggedIn() && (
+        request.auth.uid == resource.data.userId || isAdminOrCOO()
+      );
+    }
+
+    // ===== COMMUNICATION — NOTIFICATIONS =====
+    match /notifications/{notificationId} {
+      allow read: if isLoggedIn() && (
+        request.auth.uid == resource.data.userId || isAdminOrCOO()
+      );
+      allow create: if isLoggedIn();
+      allow update: if isLoggedIn() && (
+        request.auth.uid == resource.data.userId || isAdminOrCOO()
+      );
+      allow delete: if isLoggedIn() && (
+        request.auth.uid == resource.data.userId || isAdminOrCOO()
+      );
+    }
+
+    // ===== COMMUNICATION — WEBINARS =====
+    match /webinars/{webinarId} {
+      allow read: if isLoggedIn();
+      allow create: if isTrainer() || isAdminOrCOO();
+      allow update: if isLoggedIn() && (
+        request.auth.uid == resource.data.trainerId || isAdminOrCOO()
+      );
+      allow delete: if isAdminOrCOO();
+    }
+
+    // ===== GAMIFICATION — BADGES =====
+    match /badges/{badgeId} {
+      allow read: if isLoggedIn();
+      allow create, update, delete: if isAdminOrCOO();
+    }
+
+    // ===== GAMIFICATION — POINTS =====
+    match /points/{pointId} {
+      allow read: if isLoggedIn() && (
+        request.auth.uid == resource.data.userId || isAdminOrCOO()
+      );
+      allow create, update, delete: if isAdminOrCOO();
+    }
+
+    // ===== QUIZ SYSTEM — QUESTIONS =====
+    match /questions/{questionId} {
+      allow read: if isLoggedIn();
+      allow create, update: if isAdminOrCOO() || isTrainer();
+      allow delete: if isAdminOrCOO() || isTrainer();
+    }
+
+    // ===== QUIZ SYSTEM — QUIZZES =====
+    match /quizzes/{quizId} {
+      allow read: if isLoggedIn();
+      allow create, update: if isAdminOrCOO() || isTrainer();
+      allow delete: if isAdminOrCOO();
+    }
+
+    // ===== QUIZ SYSTEM — QUIZ RESULTS =====
+    match /quizResults/{resultId} {
+      allow read: if isLoggedIn() && (
+        request.auth.uid == resource.data.userId || isAdminOrCOO() || isTrainer()
+      );
+      allow create: if isLoggedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isAdminOrCOO();
+    }
+
+    // ===== QUIZ SYSTEM — QUIZ RESPONSES =====
+    match /quiz_responses/{responseId} {
+      allow read: if isLoggedIn() && (
+        request.auth.uid == resource.data.studentId || isAdminOrCOO() || isTrainer()
+      );
+      allow create: if isLoggedIn() && request.resource.data.studentId == request.auth.uid;
+      allow update, delete: if isAdminOrCOO();
+    }
+
+    // ===== ASSIGNMENT GRADING =====
+    match /assignments/{assignmentId} {
+      allow read: if isLoggedIn();
+      allow create, update: if isAdminOrCOO() || isTrainer();
+      allow delete: if isAdminOrCOO();
+    }
+
+    match /assignment_submissions/{submissionId} {
+      allow read: if isLoggedIn() && (
+        request.auth.uid == resource.data.studentId || isAdminOrCOO() || isTrainer()
+      );
+      allow create: if isLoggedIn() && request.resource.data.studentId == request.auth.uid;
+      allow update: if isAdminOrCOO() || isTrainer();
+      allow delete: if isAdminOrCOO();
+    }
+
+    // ===== JOB ANALYTICS =====
+    match /job_analytics/{analyticsId} {
+      allow read: if isLoggedIn();
+      allow create, update: if isAdminOrCOO() || isEmployer();
+      allow delete: if isAdminOrCOO();
+    }
+
+    // ===== INTERVIEW SCHEDULING =====
+    match /interviews/{interviewId} {
+      allow read: if isLoggedIn() && (
+        request.auth.uid == resource.data.studentId ||
+        request.auth.uid == resource.data.employerId ||
+        isAdminOrCOO() || isTrainer()
+      );
+      allow create, update: if isAdminOrCOO() || isEmployer();
+      allow delete: if isAdminOrCOO();
+    }
+
+    // ===== OFFER LETTERS =====
+    match /offers/{offerId} {
+      allow read: if isLoggedIn() && (
+        request.auth.uid == resource.data.studentId ||
+        request.auth.uid == resource.data.employerId ||
+        isAdminOrCOO()
+      );
+      allow create: if isAdminOrCOO() || isEmployer();
+      allow update: if isAdminOrCOO() ||
+        (isLoggedIn() && request.auth.uid == resource.data.employerId) ||
+        // Student can accept/reject their own offer
+        (isLoggedIn() && request.auth.uid == resource.data.studentId);
+      allow delete: if isAdminOrCOO();
+    }
+
+    // ===== SALARY NEGOTIATION =====
+    match /salary_negotiations/{negotiationId} {
+      allow read: if isLoggedIn() && (
+        request.auth.uid == resource.data.studentId ||
+        request.auth.uid == resource.data.employerId ||
+        isAdminOrCOO()
+      );
+      // Both student and employer can create/update negotiations
+      allow create: if isLoggedIn();
+      allow update: if isLoggedIn() && (
+        request.auth.uid == resource.data.studentId ||
+        request.auth.uid == resource.data.employerId ||
+        isAdminOrCOO()
+      );
+      allow delete: if isAdminOrCOO();
+    }
+
+    // ===== BACKGROUND CHECKS =====
+    match /background_checks/{checkId} {
+      allow read: if isLoggedIn() && (
+        request.auth.uid == resource.data.studentId ||
+        request.auth.uid == resource.data.employerId ||
+        isAdminOrCOO()
+      );
+      allow create, update: if isAdminOrCOO() || isEmployer();
+      allow delete: if isAdminOrCOO();
+    }
+
+    // ===== CONTRACT MANAGEMENT =====
+    match /contracts/{contractId} {
+      allow read: if isLoggedIn() && (
+        request.auth.uid == resource.data.studentId ||
+        request.auth.uid == resource.data.employerId ||
+        isAdminOrCOO()
+      );
+      allow create: if isAdminOrCOO() || isEmployer();
+      allow update: if isAdminOrCOO() ||
+        (isLoggedIn() && request.auth.uid == resource.data.employerId) ||
+        // Student can sign their own contract
+        (isLoggedIn() && request.auth.uid == resource.data.studentId);
+      allow delete: if isAdminOrCOO();
+    }
+
+    // ===== APTITUDE SYSTEM — QUESTIONS =====
+    match /aptitude_questions/{questionId} {
+      allow read: if isLoggedIn();
+      allow create, update: if isAdminOrCOO() || isTrainer();
+      allow delete: if isAdminOrCOO() || isTrainer();
+    }
+
+    // ===== APTITUDE SYSTEM — RESULTS =====
+    match /aptitude_results/{resultId} {
+      allow read: if isLoggedIn() && (
+        request.auth.uid == resource.data.userId || isAdminOrCOO() || isTrainer()
+      );
+      allow create: if isLoggedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isAdminOrCOO();
+    }
+
+    // ===== CONVERSATIONS (messaging threads) =====
+    match /conversations/{conversationId} {
+      allow read: if isLoggedIn() && (
+        request.auth.uid in resource.data.participants || isAdminOrCOO()
+      );
+      allow create: if isLoggedIn();
+      allow update: if isLoggedIn() && (
+        request.auth.uid in resource.data.participants || isAdminOrCOO()
+      );
+      allow delete: if isAdminOrCOO();
+    }
+
+    // ===== BROADCAST MESSAGES =====
+    match /broadcasts/{broadcastId} {
+      allow read: if isLoggedIn();
+      allow create, update, delete: if isAdminOrCOO();
+    }
+
+  }
+}

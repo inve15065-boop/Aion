@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#00ff41">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%2300ff41' width='192' height='192'/><text x='50%' y='50%' font-size='80' font-weight='bold' fill='%23050812' text-anchor='middle' dominant-baseline='middle' font-family='Arial'>AS</text></svg>">
+  <title>Student Sign Up - AionSkill</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .auth-container {
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 420px;
+    }
+    .auth-container h1 { text-align: center; color: #2c3e50; margin-bottom: 4px; }
+    .role-badge {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .role-badge span {
+      display: inline-block;
+      background: #eaf4fb;
+      color: #2980b9;
+      border: 1px solid #3498db;
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; margin-bottom: 6px; color: #2c3e50; font-weight: 600; font-size: 14px; }
+    .form-group input {
+      width: 100%; padding: 11px 12px; border: 1px solid #ddd;
+      border-radius: 5px; font-size: 14px; box-sizing: border-box; transition: border-color 0.3s;
+    }
+    .form-group input:focus { outline: none; border-color: #667eea; box-shadow: 0 0 5px rgba(102,126,234,0.3); }
+    .btn {
+      width: 100%; padding: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white; border: none; border-radius: 5px;
+      font-size: 16px; font-weight: 600; cursor: pointer; transition: transform 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .error { color: #e74c3c; font-size: 13px; margin-top: 4px; display: none; }
+    .success { color: #27ae60; font-size: 14px; margin-top: 5px; display: none; text-align: center; }
+    .loading { display: none; text-align: center; color: #667eea; font-size: 14px; margin-bottom: 10px; }
+    .bottom-links { text-align: center; margin-top: 20px; font-size: 14px; color: #7f8c8d; }
+    .bottom-links a { color: #667eea; text-decoration: none; font-weight: 600; }
+    .bottom-links a:hover { text-decoration: underline; }
+    .other-roles { margin-top: 16px; padding-top: 16px; border-top: 1px solid #eee; text-align: center; font-size: 13px; color: #7f8c8d; }
+    .other-roles a { color: #667eea; text-decoration: none; font-weight: 600; margin: 0 6px; }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <h1>AionSkill</h1>
+    <div class="role-badge"><span>🎓 Student Sign Up</span></div>
+
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="reg-name" placeholder="Enter your full name" autocomplete="name">
+      <div class="error" id="name-error"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="reg-email" placeholder="Enter your email" autocomplete="email">
+      <div class="error" id="email-error"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="reg-password" placeholder="Minimum 6 characters" autocomplete="new-password">
+      <div class="error" id="password-error"></div>
+    </div>
+
+    <div class="loading" id="loading">Creating account...</div>
+    <div class="success" id="success-msg">✅ Account created! Redirecting to login...</div>
+
+    <button class="btn" id="register-btn">Create Student Account</button>
+
+    <div class="bottom-links">
+      Already have an account? <a href="login.html">Login here</a>
+    </div>
+
+    <div class="other-roles">
+      Sign up as:
+      <a href="register-trainer.html">Trainer</a> ·
+      <a href="register-employer.html">Employer</a>
+    </div>
+  </div>
+
+  <script type="module" src="/js/register.js"></script>
+</body>
+</html>

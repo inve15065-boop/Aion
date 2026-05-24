@@ -1,0 +1,69 @@
+{
+  "name": "AionSkill - Connecting Skills, Education, and Opportunities",
+  "short_name": "AionSkill",
+  "description": "A comprehensive platform connecting students, trainers, and employers for skill development and job placement",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#00ff41",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%2300ff41' width='192' height='192'/><text x='50%' y='50%' font-size='80' font-weight='bold' fill='%23050812' text-anchor='middle' dominant-baseline='middle' font-family='Arial'>AS</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect fill='%2300ff41' width='512' height='512'/><text x='50%' y='50%' font-size='250' font-weight='bold' fill='%23050812' text-anchor='middle' dominant-baseline='middle' font-family='Arial'>AS</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "productivity"],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720'><rect fill='%230a0e27' width='540' height='720'/><text x='270' y='360' font-size='60' fill='%2300ff41' text-anchor='middle' dominant-baseline='middle'>AionSkill</text></svg>",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect fill='%230a0e27' width='1280' height='720'/><text x='640' y='360' font-size='80' fill='%2300ff41' text-anchor='middle' dominant-baseline='middle'>AionSkill Dashboard</text></svg>",
+      "sizes": "1280x720",
+      "type": "image/svg+xml",
+      "form_factor": "wide"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Login",
+      "short_name": "Login",
+      "description": "Login to AionSkill",
+      "url": "/login.html",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect fill='%2300ff41' width='96' height='96'/><text x='48' y='48' font-size='40' fill='%23050812' text-anchor='middle' dominant-baseline='middle'>🔐</text></svg>",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Register",
+      "short_name": "Register",
+      "description": "Create a new AionSkill account",
+      "url": "/register.html",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect fill='%2300d4ff' width='96' height='96'/><text x='48' y='48' font-size='40' fill='%23050812' text-anchor='middle' dominant-baseline='middle'>👤</text></svg>",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false
+}

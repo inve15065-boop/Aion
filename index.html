@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#00ff41">
+  <meta name="description" content="AionSkill - Connecting Skills, Education, and Opportunities. Learn from experts, get certified, and connect with employers.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AionSkill">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%2300ff41' width='192' height='192'/><text x='50%' y='50%' font-size='80' font-weight='bold' fill='%23050812' text-anchor='middle' dominant-baseline='middle' font-family='Arial'>AS</text></svg>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%2300ff41' width='180' height='180' rx='40'/><text x='90' y='90' font-size='70' font-weight='bold' fill='%23050812' text-anchor='middle' dominant-baseline='middle' font-family='Arial'>AS</text></svg>">
+  <title>AionSkill - Welcome</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .welcome-container {
+      background: white;
+      padding: 60px 40px;
+      border-radius: 10px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .welcome-container h1 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+      font-size: 36px;
+    }
+
+    .welcome-container p {
+      color: #7f8c8d;
+      margin-bottom: 40px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 15px;
+      flex-direction: column;
+    }
+
+    .btn {
+      padding: 14px 30px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #667eea;
+      border: 2px solid #667eea;
+    }
+
+    .btn-secondary:hover {
+      background: #f8f9fa;
+      transform: translateY(-2px);
+    }
+
+    .features {
+      margin-top: 40px;
+      padding-top: 40px;
+      border-top: 1px solid #ecf0f1;
+      text-align: left;
+    }
+
+    .features h3 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      color: #555;
+    }
+
+    .feature-item::before {
+      content: "✓";
+      color: #27ae60;
+      font-weight: bold;
+      margin-right: 10px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="welcome-container">
+    <h1>AionSkill</h1>
+    <p>Connecting Skills, Education, and Opportunities</p>
+
+    <div class="button-group">
+      <a href="login.html" class="btn btn-primary">Login</a>
+      <a href="register.html" class="btn btn-secondary">Create Account</a>
+    </div>
+
+    <div class="features">
+      <h3>Why AionSkill?</h3>
+      <div class="feature-item">Learn skills from industry experts</div>
+      <div class="feature-item">Get certified and verified credentials</div>
+      <div class="feature-item">Connect with employers and opportunities</div>
+      <div class="feature-item">Track your progress and achievements</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { auth } from "/js/firebase-config.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.2.0/firebase-auth.js";
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.2.0/firebase-firestore.js";
+    import { db } from "/js/firebase-config.js";
+
+    // If already logged in, redirect to dashboard
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        try {
+          const userDoc = await getDoc(doc(db, "users", user.uid));
+          if (userDoc.exists()) {
+            const role = userDoc.data().role;
+            if (role === "admin") window.location.href = "dashboard/admin.html";
+            else if (role === "student") window.location.href = "dashboard/student.html";
+            else if (role === "trainer") window.location.href = "dashboard/trainer.html";
+            else if (role === "employer") window.location.href = "dashboard/employer.html";
+          }
+        } catch (error) {
+          console.error("Error checking user:", error);
+        }
+      }
+    });
+
+    // Register service worker for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(registration => {
+            console.log('Service Worker registered:', registration);
+          })
+          .catch(error => {
+            console.log('Service Worker registration failed:', error);
+          });
+      });
+    }
+  </script>
+</body>
+</html>
